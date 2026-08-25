@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdul Rauf Bin Abdul Saleem - Resume</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.5;
+            color: #1a1a1a;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .resume {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 35px 40px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        
+        .header .title {
+            font-size: 16px;
+            font-weight: 400;
+            color: #a0aec0;
+            margin-bottom: 18px;
+        }
+        
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 13px;
+            color: #cbd5e0;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .contact-item svg {
+            width: 14px;
+            height: 14px;
+            fill: #a0aec0;
+        }
+        
+        /* Main Content */
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 0;
+        }
+        
+        .main {
+            padding: 30px 35px;
+            border-right: 1px solid #e2e8f0;
+        }
+        
+        .sidebar {
+            padding: 30px 25px;
+            background: #f8fafc;
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 28px;
+        }
+        
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #2d3748;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3182ce;
+        }
+        
+        /* Summary */
+        .summary {
+            font-size: 14px;
+            color: #4a5568;
+            line-height: 1.7;
+        }
+        
+        /* Key Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .achievement-card {
+            background: #f0f7ff;
+            border-left: 3px solid #3182ce;
+            padding: 12px 14px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .achievement-card h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2b6cb0;
+            margin-bottom: 4px;
+        }
+        
+        .achievement-card p {
+            font-size: 12px;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+        
+        /* Experience */
+        .experience-item {
+            margin-bottom: 22px;
+            position: relative;
+            padding-left: 16px;
+            border-left: 2px solid #e2e8f0;
+        }
+        
+        .experience-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 6px;
+            width: 8px;
+            height: 8px;
+            background: #3182ce;
+            border-radius: 50%;
+        }
+        
+        .job-header {
+            margin-bottom: 10px;
+        }
+        
+        .job-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .company {
+            font-size: 14px;
+            color: #3182ce;
+            font-weight: 500;
+        }
+        
+        .date {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 2px;
+        }
+        
+        .responsibilities {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .responsibilities li {
+            font-size: 13px;
+            color: #4a5568;
+            padding: 4px 0 4px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .responsibilities li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #3182ce;
+            font-size: 12px;
+        }
+        
+        /* Skills */
+        .skill-category {
+            margin-bottom: 16px;
+        }
+        
+        .skill-category:last-child {
+            margin-bottom: 0;
+        }
+        
+        .skill-category h4 {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #718096;
+            margin-bottom: 8px;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .skill-tag {
+            background: #edf2f7;
+            color: #2d3748;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Projects */
+        .project-item {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        
+        .project-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .project-item h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .project-item .year {
+            font-size: 11px;
+            color: #718096;
+        }
+        
+        /* Education */
+        .education-item {
+            margin-bottom: 16px;
+        }
+        
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .degree {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .institution {
+            font-size: 13px;
+            color: #3182ce;
+            font-weight: 500;
+        }
+        
+        .edu-details {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 2px;
+        }
+        
+        /* References */
+        .reference-item {
+            margin-bottom: 14px;
+            padding: 12px;
+            background: #edf2f7;
+            border-radius: 6px;
+        }
+        
+        .reference-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .reference-item h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+        
+        .reference-item p {
+            font-size: 12px;
+            color: #718096;
+            line-height: 1.4;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            font-size: 11px;
+            color: #a0aec0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .resume {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .main {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+            
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        <!-- Header -->
+        <div class="header">
+            <h1>ABDUL RAUF BIN ABDUL SALEEM</h1>
+            <div class="title">System Integration Developer | Software Engineer</div>
+            <div class="contact-row">
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    011-6213 7660
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    abdrauf3012@gmail.com
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    Bandar Baru Bangi, Selangor, Malaysia
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    linkedin.com/in/abdul-rauf-568959213
+                </div>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <!-- Main Column -->
+            <div class="main">
+                <!-- Summary -->
+                <div class="section">
+                    <h2 class="section-title">Professional Summary</h2>
+                    <p class="summary">
+                        Results-driven Software Engineer with 3+ years of experience in full-stack development and system integration, specializing in C#, .NET Framework, Java Spring Boot, React.js, and backend API development. Currently leading system integration for Project IMAS (Integrated MARA Accounting System) at Software Wizards SDN BHD, serving 10,000+ users. Proven track record of delivering scalable solutions, payment gateway systems, and enterprise accounting platforms with 40% improvement in data efficiency. Strong problem-solving skills with a CGPA of 3.85 in Software Engineering.
+                    </p>
+                </div>
+                
+                <!-- Key Achievements -->
+                <div class="section">
+                    <h2 class="section-title">Key Achievements</h2>
+                    <div class="achievements-grid">
+                        <div class="achievement-card">
+                            <h4>Systems Integration Success</h4>
+                            <p>Reduced manual data entry by 60% across 5+ legacy systems integration</p>
+                        </div>
+                        <div class="achievement-card">
+                            <h4>Enhanced Data Visualization</h4>
+                            <p>Improved data visibility by 60% with Metabase analytics dashboards</p>
+                        </div>
+                        <div class="achievement-card">
+                            <h4>Optimized Backend Performance</h4>
+                            <p>Handled 5,000+ concurrent users with 99.5% performance uptime</p>
+                        </div>
+                        <div class="achievement-card">
+                            <h4>Quality Assurance Excellence</h4>
+                            <p>Achieved 95% client satisfaction executing 50+ web and mobile app tests</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience -->
+                <div class="section">
+                    <h2 class="section-title">Professional Experience</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div class="job-title">System Integration Developer</div>
+                            <div class="company">Software Wizards SDN BHD</div>
+                            <div class="date">December 2025 – Present</div>
+                        </div>
+                        <ul class="responsibilities">
+                            <li>Spearhead system integration for Project IMAS (Integrated MARA Accounting System), serving 10,000+ users across 50+ MARA institutions nationwide</li>
+                            <li>Architect and implement C# and .NET Framework-based integration modules connecting 5+ legacy systems with modern accounting platform, reducing manual data entry by 60%</li>
+                            <li>Design RESTful APIs using ASP.NET Web API to facilitate seamless data exchange between subsystems, reducing data silos by 40%</li>
+                            <li>Develop scalable microservices using .NET Core for enterprise-grade accounting solutions processing RM10M+ annually</li>
+                            <li>Collaborate with cross-functional teams of 15+ members to deliver solutions on time and within budget</li>
+                            <li>Conduct system testing and debugging to ensure 99.5% uptime for critical financial operations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div class="job-title">Software Engineer</div>
+                            <div class="company">Selangkah Ventures SDN BHD</div>
+                            <div class="date">October 2024 – September 2025</div>
+                        </div>
+                        <ul class="responsibilities">
+                            <li>Engineered clinic management system (SCMS) handling both frontend and backend projects, serving 50+ clinics with 5,000+ daily appointments</li>
+                            <li>Built visualized dashboard analytics using Metabase for stakeholder presentations, improving data visibility by 60% and reducing reporting time by 40%</li>
+                            <li>Managed Byteplus server configurations and deployments for 3 production environments with 99.9% uptime</li>
+                            <li>Collaborated with cross-functional teams of 10+ members to deliver high-quality software solutions ahead of schedule</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div class="job-title">Backend Software Engineer</div>
+                            <div class="company">Nexstream SDN BHD</div>
+                            <div class="date">March 2024 – August 2024</div>
+                        </div>
+                        <ul class="responsibilities">
+                            <li>Architected and maintained 15+ backend services and APIs using Java Spring Boot, supporting 10,000+ concurrent users</li>
+                            <li>Designed and optimized database schemas for efficient data storage and retrieval, improving query performance by 35%</li>
+                            <li>Implemented caching strategies using Redis to boost application performance by 50% and reduce server load by 40%</li>
+                            <li>Enhanced API functionalities to improve performance and reliability across 8 microservices with 99.9% uptime</li>
+                            <li>Engineered JuiceWorks CMS (Content Management System) and Web App serving 500+ users with 200+ daily active users</li>
+                            <li>Built Solaroo CMS and Tunetalk Dealer App, processing 1,000+ transactions daily worth RM500K+</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div class="job-title">Software Engineer Intern</div>
+                            <div class="company">FINEXUS SDN BHD</div>
+                            <div class="date">September 2023 – January 2024</div>
+                        </div>
+                        <ul class="responsibilities">
+                            <li>Constructed payment gateways for 20+ client merchants using Java programming language, processing RM2M+ monthly transactions</li>
+                            <li>Enhanced payment API functionalities and created new screens for failed transactions, reducing error rates by 25% and improving success rates to 98%</li>
+                            <li>Revamped Universal Payment Page (UPP) frontend using React.js, improving user experience for 10,000+ users and reducing bounce rate by 20%</li>
+                            <li>Created and integrated complex business logic for product data syncing across 50+ data sources and user profile management for 10,000+ users</li>
+                            <li>Implemented secure authentication mechanisms and data protection practices for PCI compliance, reducing security vulnerabilities by 30%</li>
+                            <li>Optimized backend performance to handle 5,000+ concurrent users with 99.5% uptime</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div class="job-title">Software Tester (Freelance Remote Work)</div>
+                            <div class="company">Upwork.com</div>
+                            <div class="date">October 2020 – Present</div>
+                        </div>
+                        <ul class="responsibilities">
+                            <li>Executed testing and quality assurance for 50+ web systems and mobile applications, identifying 500+ critical bugs</li>
+                            <li>Collaborated with overseas companies across 10+ countries to ensure software quality and reliability with 95% client satisfaction rate</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Skills -->
+                <div class="section">
+                    <h2 class="section-title">Technical Skills</h2>
+                    
+                    <div class="skill-category">
+                        <h4>Programming Languages</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">C#</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">PHP</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Visual Basic</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Backend Frameworks</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">.NET Framework</span>
+                            <span class="skill-tag">.NET Core</span>
+                            <span class="skill-tag">ASP.NET</span>
+                            <span class="skill-tag">Spring Boot</span>
+                            <span class="skill-tag">Laravel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Frontend Frameworks</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">JavaScript ES6+</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Databases & Tools</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">SQL Server</span>
+                            <span class="skill-tag">Redis</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">Jira</span>
+                            <span class="skill-tag">Postman</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Metabase</span>
+                            <span class="skill-tag">Visual Studio</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Projects -->
+                <div class="section">
+                    <h2 class="section-title">Projects</h2>
+                    
+                    <div class="project-item">
+                        <h4>Project IMAS - Integrated MARA Accounting System</h4>
+                        <div class="year">Software Wizards, 2025 – Present</div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>Selcare Clinic Management System (SCMS)</h4>
+                        <div class="year">Selangkah Ventures, 2025</div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>Metabase Dashboard for BINGKAS</h4>
+                        <div class="year">Selangkah Ventures, 2025</div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>Selangkah App Revamp</h4>
+                        <div class="year">Selangkah Ventures, 2025</div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>Paymaster Payment Gateway</h4>
+                        <div class="year">FINEXUS, 2024</div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>Solaroo CMS & Tunetalk Dealer App</h4>
+                        <div class="year">Nexstream, 2024</div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>JuiceWorks CMS & Web App</h4>
+                        <div class="year">Nexstream, 2024</div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>UKM eSports System</h4>
+                        <div class="year">2023</div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>GALAXY GAMES Purchase Web System</h4>
+                        <div class="year">2022</div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>UKM Entrepreneur App</h4>
+                        <div class="year">2021</div>
+                    </div>
+                </div>
+                
+                <!-- Education -->
+                <div class="section">
+                    <h2 class="section-title">Education</h2>
+                    
+                    <div class="education-item">
+                        <div class="degree">Bachelor of Software Engineering</div>
+                        <div class="institution">National University of Malaysia (UKM)</div>
+                        <div class="edu-details">Information System Development</div>
+                        <div class="edu-details">CGPA: 3.85 | Oct 2020 – Oct 2024</div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <div class="degree">STPM/Foundation Level Certificate</div>
+                        <div class="institution">Selangor Matriculation College (KMS)</div>
+                        <div class="edu-details">CGPA: 4.00 | May 2019 – Apr 2020</div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <div class="degree">High School Certificate (SPM)</div>
+                        <div class="institution">SMK Jalan Empat</div>
+                        <div class="edu-details">Results: 3A+, 4A, 1A-, 1B+</div>
+                        <div class="edu-details">Jan 2014 – Dec 2018</div>
+                    </div>
+                </div>
+                
+                <!-- References -->
+                <div class="section">
+                    <h2 class="section-title">References</h2>
+                    
+                    <div class="reference-item">
+                        <h4>Assoc. Prof. Dr. Faidzul</h4>
+                        <p>National University of Malaysia (UKM)<br>Email: mfn@ukm.edu.my<br>Phone: 012-264 6234</p>
+                    </div>
+                    
+                    <div class="reference-item">
+                        <h4>Jasminejit Kaur</h4>
+                        <p>Project Manager<br>Selangkah Ventures SDN BHD<br>Phone: 012-3545470</p>
+                    </div>
+                    
+                    <div class="reference-item">
+                        <h4>Adri Haikal</h4>
+                        <p>Solution Manager<br>Selangkah Ventures SDN BHD<br>Phone: 012-5565990</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            Abdul Rauf Bin Abdul Saleem | System Integration Developer | Software Engineer
+        </div>
+    </div>
+</body>
+</html>
